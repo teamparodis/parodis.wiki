@@ -28,7 +28,9 @@
   - [ParetoController](ParetoController)
 * [Cost Functions](Cost-Functions)
 * [Sources](Sources)
-* [Plotting](Plotting)
+* Plotting
+  - [Figure](Figure)
+  - [TimeSeries](TimeSeries)
 
 **Other**
 * [Logging](Logging)
