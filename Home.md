@@ -1,3 +1,5 @@
+# Getting Started
+
 PARODIS is a MATLAB framework for **Par**eto **O**ptimal (scenario- based economic) Model Predictive Control for **Di**stributed **S**ystems.
 The main strength of PARODIS is, that the underlying optimization problem can be formulated completely symbolically and parametrically. PARODIS uses the [YALMIP library](https://yalmip.github.io/tutorial/basics/) by Johan Löfberg for the symbolic representation of optimization problems and for interfacing the numerical solvers.
 
@@ -22,7 +24,7 @@ PARODIS also allows the definition of evaluation functions, which are called to 
 Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with which all important information, including the aforementioned evaluation functions, can be plotted - both live, i.e. while the simulation is running, and after the simulation is finished.
 
 --------
-# Overview
+## Overview
 - [Prerequisites](#prerequisites)
 - [Installing PARODIS](#installing-parodis)
 - [Creating an Ansatz](#creating-an-ansatz)
