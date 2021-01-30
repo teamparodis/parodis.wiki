@@ -63,9 +63,9 @@ install
 ## Creating an Ansatz
 In the language of PARODIS, an Ansatz is the combination of a model with an (MPC) controller for a certain control problem, given a certain prediction horizon and a number of scenarios that should be factored in.
 
-A model is a symbolic representation of the state trajectory over the horizon, together with a symbolic representation of the input u and the disturbances d. A model is defined by a set of ordinary difference equations for the states that yield ![x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))](https://render.githubusercontent.com/render/math?math=x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))), to build the symbolic expressions for the state trajectory in multiple scenarios. Since PARODIS defines a prediction horizon by the time steps within the horizon, each time step has it's own associated ODE ![f_n(\cdot)](https://render.githubusercontent.com/render/math?math=f_n(\cdot)).
+A model is a symbolic representation of the state trajectory over the horizon, together with a symbolic representation of the input u and the disturbances d. A model is defined by a set of ordinary difference equations for the states that yield $`x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))`$, to build the symbolic expressions for the state trajectory in multiple scenarios. Since PARODIS defines a prediction horizon by the time steps within the horizon, each time step has it's own associated ODE $`f_n(\cdot)`$.
 
-If the argument `implicitPrediction` is set to false, the state trajectory ![x_s(n|k)](https://render.githubusercontent.com/render/math?math=x_s(n|k)) will be expressed directly in terms of ![x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))](https://render.githubusercontent.com/render/math?math=x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))), so it will be a symbolic expression of ![u(n|k)](https://render.githubusercontent.com/render/math?math=u(n|k)) and ![d_s(n|k)](https://render.githubusercontent.com/render/math?math=d_s(n|k)). If it is set to true, the prediction will be expressed implicitly, meaning that the prediction dynamics will be represented by equality constraints ![x_s(n+1|k) == f_n(x_s(n|k), u(n|k), d_s(n|k))](https://render.githubusercontent.com/render/math?math=x_s(n+1|k) == f_n(x_s(n|k), u(n|k), d_s(n|k))). Depending on your model, it may make sense to use the implicit prediction form, as it can help with problem conditioning.
+If the argument `implicitPrediction` is set to false, the state trajectory $`x_s(n|k)`$ will be expressed directly in terms of $`x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))`$, so it will be a symbolic expression of $`u(n|k)`$ and $`d_s(n|k)`$. If it is set to true, the prediction will be expressed implicitly, meaning that the prediction dynamics will be represented by equality constraints $`x_s(n+1|k) == f_n(x_s(n|k), u(n|k), d_s(n|k))`$. Depending on your model, it may make sense to use the implicit prediction form, as it can help with problem conditioning.
 
 To create a model with this definition goes as follows:
 ```matlab
@@ -86,7 +86,7 @@ function [ode, n_x, n_u, n_d] = my_model_fun(T_s)
 end
 ```
 
-**Note**: For linear systems of form ![x(k+1) = Ax(k)+Bu(k)+Sd(k)](https://render.githubusercontent.com/render/math?math=x(k+1) = Ax(k)+Bu(k)+Sd(k)), you can let your model function additionally return the matrices ![A](https://render.githubusercontent.com/render/math?math=A), ![B](https://render.githubusercontent.com/render/math?math=B), and ![S](https://render.githubusercontent.com/render/math?math=S). PARODIS will use these to speed up internal calculations:
+**Note**: For linear systems of form $`x(k+1) = Ax(k)+Bu(k)+Sd(k)`$, you can let your model function additionally return the matrices $`A`$, $`B`$, and $`S`$. PARODIS will use these to speed up internal calculations:
 ```matlab
 function [ode, n_x, n_u, n_d, linearRepresentation] = test_model(T_s)
     A = diag([ 0.1   0.05   1.01 ]);
@@ -132,7 +132,7 @@ controller.realDisturbanceSource = './data/real_disturbances.csv';
 ```
 
 ### What is a Scenario
-An important expression in PARODIS language is the scenario. A scenario ![s](https://render.githubusercontent.com/render/math?math=s) is the combination of one set of disturbance predictions ![[d_s(0|k),\ \dots,\ d_s(N_{pred}-1|k)]](https://render.githubusercontent.com/render/math?math=[d_s(0|k),\ \dots,\ d_s(N_{pred}-1|k)]) that is generated at each time step ![k](https://render.githubusercontent.com/render/math?math=k), the resulting state trajectory ![[x_s(0|k),\ \dots,\ x_s(N_{pred}|k)]](https://render.githubusercontent.com/render/math?math=[x_s(0|k),\ \dots,\ x_s(N_{pred}|k)]), and a set of parameter values. In PARODIS, it is assumed that the same optimal input ![u](https://render.githubusercontent.com/render/math?math=u) is applied in each scenario.
+An important expression in PARODIS language is the scenario. A scenario $`s`$ is the combination of one set of disturbance predictions $`[d_s(0|k),\ \dots,\ d_s(N_{pred}-1|k)]`$ that is generated at each time step $`k`$, the resulting state trajectory $`[x_s(0|k),\ \dots,\ x_s(N_{pred}|k)]`$, and a set of parameter values. In PARODIS, it is assumed that the same optimal input $`u`$ is applied in each scenario.
 
 This definition allows the implementation of scenario-based approaches, where an optimal input is to be found and applied to the real system, by incorporating the ensemble of scenarios into the decision (i.e. optimization) process. An example could be the search for an input that minimizes the deviation of the the in a room from some setpoint, averaged over all scenarios, where each scenario presents a different possible outside temperature trajectory.
 
@@ -175,7 +175,7 @@ There are three options for adding constraints.
 ```matlab
 controller.addBoxConstraint( variable = "x"/"u", indexes, lb, ub);
 ```
-- Delta constraints are constraints on the difference ![\Delta x(n|k) = x(n+1|k) - x(n|k)](https://render.githubusercontent.com/render/math?math=\Delta x(n|k) = x(n+1|k) - x(n|k)) (or ![u](https://render.githubusercontent.com/render/math?math=u) respectively), again set equally for all scenarios and the entire horizon. The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
+- Delta constraints are constraints on the difference $`\Delta x(n|k) = x(n+1|k) - x(n|k)`$ (or $`u`$ respectively), again set equally for all scenarios and the entire horizon. The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
 ```matlab
 controller.addDeltaConstraint( variable = "dx"/"du", indexes, lb, ub,  dT)
 ```
