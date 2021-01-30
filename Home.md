@@ -17,7 +17,7 @@ Cost functions are classes, that can yield scalar symbolic expression for costs 
 Cost functions can introduce additional constraints and slack variables for an enhanced (economic) optimization problem formulation.
 
 Since PARODIS offers the functionality of Pareto optimal MPC, multiple cost functions can be added to the controller.
-These cost functions can be weighted against each other; either manually, as is the classical approach in (economic) MPC, or dynamically by [Pareto evaluation](Documentation/Pareto-Evaluation).
+These cost functions can be weighted against each other; either manually, as is the classical approach in (economic) MPC, or dynamically by [Pareto evaluation](Pareto-Evaluation).
 
 PARODIS also allows the definition of evaluation functions, which are called to evaluate both the current prediction horizon as well as a performed simulation step. This allows for a live evaluation of the simulation, making a posteriori analysis easier and faster.
 
@@ -106,7 +106,7 @@ function [ode, n_x, n_u, n_d, linearRepresentation] = test_model(T_s)
     linearRepresentation.S = S;
 end
 ```
-See the [Models](Documentation/Models) documentation for more details.
+See the [Models](Models) documentation for more details.
 
 Now, with this, an ansatz can be formulated:
 ```matlab
@@ -140,15 +140,15 @@ In PARODIS, you can freely choose how to deal with scenarios in cost functions a
 
 ### Choosing a Controller
 PARODIS offers three different controllers
-1. [`SymbolicController`](Documentation/Controller/SymbolicController), where the optimization problem is compiled initially as completely parametric YALMIP `optimizer` object, i.e. the problem remains fully parametrized at all times
-2. [`ExplicitController`](Documentation/Controller/ExplicitController) where the optimization problem is recreated at each time step, parameters are always directly replaced by their values and YALMIP's `optimize()` function is used
-3. [`ParetoController`](Documentation/Controller/ParetoController) Formulates the MPC problem as a Pareto optimization problem. In order to do that, it recreates the basic optimization at each time step like the `ExplicitController` and then creates a YALMIP `optimizer` to generate Pareto frontiers efficiently
+1. [`SymbolicController`](SymbolicController), where the optimization problem is compiled initially as completely parametric YALMIP `optimizer` object, i.e. the problem remains fully parametrized at all times
+2. [`ExplicitController`](ExplicitController) where the optimization problem is recreated at each time step, parameters are always directly replaced by their values and YALMIP's `optimize()` function is used
+3. [`ParetoController`](ParetoController) Formulates the MPC problem as a Pareto optimization problem. In order to do that, it recreates the basic optimization at each time step like the `ExplicitController` and then creates a YALMIP `optimizer` to generate Pareto frontiers efficiently
 
 The `SymbolicController` is best suited for smaller problems with few scenarios (if any), as the `optimizer` parametrization does not scale well. The `ExplicitController` on the other hand scales very well, also for large problems, but is comparatively slow for small problems. It is also better suited for debugging, as the created model is more transparent than the compiled `optimizer` object.
 
 Initially, you should try using the `SymbolicController` if you don't want to use Pareto optimization, and if model compilation/evaluation is slow, switch to the `ExplicitController`. Also the `ExplicitController` may be better suited while implementing a new problem, as it is more transparent for debugging.
 
-Regarding Pareto optimization and using the `ParetoController`, refer to [Pareto optimization](#) and the documentation of the controller itself [`ParetoController`](Documentation/Controller/ParetoController).
+Regarding Pareto optimization and using the `ParetoController`, refer to [Pareto optimization](#) and the documentation of the controller itself [`ParetoController`](ParetoController).
 
 ### Adding Parameters
 PARODIS works with a symbolic representation of the MPC optimization problem. MPC problems often depend on time variant parameters in the cost functions. To support this, you can add parameters to your problem. These parameters can be accessed by their name and used in constraint, cost functions, and evaluation functions.
@@ -157,7 +157,7 @@ PARODIS works with a symbolic representation of the MPC optimization problem. MP
 paramExpression = controller.addParam( name, dimensions, source, scenario_dependent )
 ```
 where `dimensions` is a 2x1 vector `[nrows ncols]` passed to `sdpvar`. `name` must be a valid fieldname for a struct.
-The `source` can be either a constant matrix, a function handle or a CSV filename. In case of the latter, it will be treated like a disturbance prediction and always retrieve the entire horizon of data from the sourc. See [Sources](Documentation/Sources) for a detailed description of data sources.
+The `source` can be either a constant matrix, a function handle or a CSV filename. In case of the latter, it will be treated like a disturbance prediction and always retrieve the entire horizon of data from the sourc. See [Sources](Sources) for a detailed description of data sources.
 
 If `source` is a function handle, it should return a cell array with `numScenarios` entries, where each cell is the parameter value for the given scenario. A parameter source function should have the following signature:
 
@@ -210,7 +210,7 @@ end
 ```
 
 ### Cost Functions
-For PARODIS, cost functions are subclasses of the abstract `CostFunction` class. This way, the cost functions can introduce their own slack variables and constraint expressions. See the documentation page [Cost Functions](documentation/cost-functions) for more detailed information.
+For PARODIS, cost functions are subclasses of the abstract `CostFunction` class. This way, the cost functions can introduce their own slack variables and constraint expressions. See the documentation page [Cost Functions](cost-functions) for more detailed information.
 
 A simple example cost function class could look like this:
 ```matlab
@@ -260,7 +260,7 @@ In PARODIS, two disturbance sources are to be defined:
 - `controller.predDisturbanceSource`, from which the disturbance predictions over the horizon are retrieved
 - `controller.realDisturbanceSource`, from which the actual disturbance that is to applied to the system is retrieved
 
-Both sources can be either a function handle or a path to a CSV file. In case of a CSV file, the disturbances will be interpolated from the time series entries in the CSV file. Note, that the CSV file must contain enough entries to cover the simulation time **and** the last horizon, since disturbances are interpolated from the data, but not extrapolated! See [Sources](Documentation/Sources) for a detailed description of data sources.
+Both sources can be either a function handle or a path to a CSV file. In case of a CSV file, the disturbances will be interpolated from the time series entries in the CSV file. Note, that the CSV file must contain enough entries to cover the simulation time **and** the last horizon, since disturbances are interpolated from the data, but not extrapolated! See [Sources](Sources) for a detailed description of data sources.
 
 In case of the source being a function handle, it behaves the same way as a function handle source for a parameter. The function must return a cell array with `numScenarios` entries, where each cell is the parameter value for the given scenario. A source function should have the following signature:
 
@@ -273,7 +273,7 @@ Where `T` is a vector of length `length(T_s)` and contains the horizon time step
 ----
 ## Setting up an Agent
 There are two ways to create an agent:
-- Directly instantiating an Agent object, providing a name, a model struct, a [Controller](documentation/controller) instance and a value for the initial state of the system:
+- Directly instantiating an Agent object, providing a name, a model struct, a [Controller](controller) instance and a value for the initial state of the system:
 ```matlab
 % horizon time steps
 T_s = [ .. .. .. ]
@@ -378,7 +378,7 @@ The flow of a simulation is pretty straight forward:
 5. Simulation loop, step size is maximal step size of the agents
     1. Set rng seed
     2. Negotiation loop, if defined
-       1. Call agent's negotiation using [`doNegotiation`](Documentation/Agent#negotiation)
+       1. Call agent's negotiation using [`doNegotiation`](Agent#negotiation)
     3. Loop over call order of agents (slowest (i.e. longest time step), faster, ..., fastest (i.e. shortest time step))
         1. Perform agent's simulation step using `doStep`
 6. Final update of plots

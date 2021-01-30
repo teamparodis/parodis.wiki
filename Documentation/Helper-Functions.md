@@ -1,10 +1,10 @@
 The PARODIS framework defines a number of helper functions, that are not part of any of the PARODIS classes.
-- [createAgent](Documentation/Helper-Functions#createagent)
-- [createModel](Documentation/Helper-Functions#createmodel)
-- [extractScenario](Documentation/Helper-Functions#extractscenario)
-- [mergeStruct](Documentation/Helper-Functions#mergestruct)
-- [eval_const](Documentation/Helper-Functions#eval_const)
-- [getDataFromSource](Documentation/Helper-Functions#getdatafromsource)
+- [createAgent](Helper-Functions#createagent)
+- [createModel](Helper-Functions#createmodel)
+- [extractScenario](Helper-Functions#extractscenario)
+- [mergeStruct](Helper-Functions#mergestruct)
+- [eval_const](Helper-Functions#eval_const)
+- [getDataFromSource](Helper-Functions#getdatafromsource)
 
 ## createAgent
 ```matlab
@@ -42,7 +42,7 @@ A model struct contains the following fields
 | `flrMatrices` | Matrices for fast linear representation, set only if FLR is supported but matrices are parameter variant |
 | `x_flat` | Function `@(x0, u_flat, d_flat)( .. )` that returns entire (flattend) state trajectory over prediction horizon based on `x0`, the input vector and disturbance vector, set if either your model returns it's own `x_flat` or if FLR is LTI |
 
-For more details, see [Models](Documentation/Models).
+For more details, see [Models](Models).
 
 ## extractScenario
 This helper function extracts a single struct from a scenario struct.
@@ -126,7 +126,7 @@ plot.addLine( agent, 'eval', 'temperature_ref', 1, 1);
 This function is used by PARODIS to retrieve data from parameter and disturbance sources. The source manager is a public property of the simulation instance and handles caching of data sources.
 Sources can be one of three types, which triggers three different behaviours of `getDataFromSource`:
 - `source` is a constant matrix, in this case the function returns a cell array with `numScenarios` cells, where each cell has the value `source`
-- `source` is a string, in which case it is treated as a path to a CSV file. The function then reads this file and interpolates `length(T)` many entries at the times specified in `T` from the CSV file. THis data is then formated into a $`N_{\mathrm{columns} \times \mathrm{length}(T)`$ matrix, which is repeated into a cell array with `numScenarios` entries. See [CSV Data Sources](documentation/csv-data-sources) for a description of the file structure
+- `source` is a string, in which case it is treated as a path to a CSV file. The function then reads this file and interpolates `length(T)` many entries at the times specified in `T` from the CSV file. THis data is then formated into a $`N_{\mathrm{columns} \times \mathrm{length}(T)`$ matrix, which is repeated into a cell array with `numScenarios` entries. See [CSV Data Sources](csv-data-sources) for a description of the file structure
 - `source` is a function handle, which is then called by getDataFromSource. It is expected to return a cell array with `numScenarios` (uniform) entries
 ```matlab
 data = source(T, callingAgent, agents, numScenarios)

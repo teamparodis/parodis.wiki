@@ -1,12 +1,12 @@
 # Pareto Optimization with PARODIS
 
-Pareto optimization is about finding compromises between a number of objectives, thus it is part of multi-objective optimization. The Pareto front is the set of all Pareto optimal 
+Pareto optimization is about finding compromises between a number of objectives, thus it is part of multi-objective optimization. The Pareto front is the set of all Pareto optimal
 points. A point is called Pareto optimal, if you cannot decrease any cost function value any further without increasing at least one other.
 PARODIS calculates parts of the Pareto front and presents them to the user or selects one point as a solution automatically.
-This is done in three steps: First, the extreme points, meaning the points minimizing exactly one objective, are calculated, using [`Extreme point functions`](Documentation/Controller/ParetoController#extreme-point-function).
+This is done in three steps: First, the extreme points, meaning the points minimizing exactly one objective, are calculated, using [`Extreme point functions`](ParetoController#extreme-point-function).
 Second, the extreme points are used to calculate points on the Pareto front step-by-step.
-This is done using [`Front determination schemes`](Documentation/Controller/ParetoController#pareto-front-determination-scheme), methods that scalarize the multi-objective problem to a singular objective problem and find a singular Pareto optimal point.
-Finally, the Pareto front is either presented to the user using the [`Interactivity Tool`](Documentation/interactivity-tool) or automatically selected using [`metrics`](Documentation/Controller/ParetoController#metric-function).
+This is done using [`Front determination schemes`](ParetoController#pareto-front-determination-scheme), methods that scalarize the multi-objective problem to a singular objective problem and find a singular Pareto optimal point.
+Finally, the Pareto front is either presented to the user using the [`Interactivity Tool`](interactivity-tool) or automatically selected using [`metrics`](ParetoController#metric-function).
 
 ## Pareto Front Determination Methods
 

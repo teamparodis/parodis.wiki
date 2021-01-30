@@ -16,8 +16,8 @@ As all main PARODIS classes, the Agent class derived off the `handle` class, mea
 # Public Properties
 | Property | Description |
 | ------ | ------ |
-| `controller` | A [Controller](documentation/controller) object, used for deriving an optimal input trajectory and for disturbance prediction |
-| `model` | A [model struct](Documentation/Helper-Functions#createmodel), containing the respective model |
+| `controller` | A [Controller](controller) object, used for deriving an optimal input trajectory and for disturbance prediction |
+| `model` | A [model struct](Helper-Functions#createmodel), containing the respective model |
 | [`history`](#history) | struct containing the simulation history |
 | [`config`](#configuration) | struct containing the agent's configuration |
 | [`status`](#status) | struct containing the current status |
@@ -118,7 +118,7 @@ State measurement in PARODIS is completely user-defined. If the callback `callba
 This callback can be useful to update coupled systems to their actual state after a simulation step.
 
 # Pareto Evaluation
-The Agent object calls the [Pareto](documentation/Pareto) object's methods for calculating the Pareto front in three steps:
-1. Call the [extreme point function](documentation/Pareto#extreme-point-function) for calculating at least n extreme points.
-2. Call the [Pareto front determination scheme](documentation/Pareto#pareto-front-determination-scheme) to calculate Pareto-optimal points on the Pareto front.
-3. Call either the [Interactivity Tool](Documentation/interactivity-tool) for selecting one Pareto-optimal point or call the selected [metric function](documentation/Pareto#metric-function) for automatically choosing a suitable Pareto-optimal point.
+The Agent object calls the [Pareto](Pareto) object's methods for calculating the Pareto front in three steps:
+1. Call the [extreme point function](Pareto#extreme-point-function) for calculating at least n extreme points.
+2. Call the [Pareto front determination scheme](Pareto#pareto-front-determination-scheme) to calculate Pareto-optimal points on the Pareto front.
+3. Call either the [Interactivity Tool](interactivity-tool) for selecting one Pareto-optimal point or call the selected [metric function](Pareto#metric-function) for automatically choosing a suitable Pareto-optimal point.

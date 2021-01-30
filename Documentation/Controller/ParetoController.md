@@ -26,9 +26,9 @@ The `ParetoController` is interfaced almost identically to the other controller 
 | `focusPoint` | `0` | Focus point for the FPBI defining the search direction, with `0` marking the utopia point |
 | `MWAweights` | `5e-4` | Lower weight for MWA and MWAN to approximate the extreme points |
 | `interactivity` | `false` | Toggles interactive Pareto-optimal point selection from the pareto front |
-| [`extremePointFunction`](Documentation/Controller/ParetoController#extreme-point-function) | `'MWAN'` | Method for deriving extreme points, can be 'lexicographic', 'OAA' or a function handle |
-| [`metricFunction`](Documentation/Controller/ParetoController#metric-function) | `'CUP'` | Metric for selecting solution from pareto front, can be 'CUP', 'AEP', 'ATN', 'RoC' or a function handle |
-| [`frontDeterminationScheme`](Documentation/Controller/ParetoController#Pareto-Front-Determination-Scheme) | `'FPBI'` | Scheme for deriving a pareto front, can be 'AWDS', 'NBI' or a function handle |
+| [`extremePointFunction`](ParetoController#extreme-point-function) | `'MWAN'` | Method for deriving extreme points, can be 'lexicographic', 'OAA' or a function handle |
+| [`metricFunction`](ParetoController#metric-function) | `'CUP'` | Metric for selecting solution from pareto front, can be 'CUP', 'AEP', 'ATN', 'RoC' or a function handle |
+| [`frontDeterminationScheme`](ParetoController#Pareto-Front-Determination-Scheme) | `'FPBI'` | Scheme for deriving a pareto front, can be 'AWDS', 'NBI' or a function handle |
 | `normalization` | `'dynamic'` | Method by which to normalize the front for metric application, can be 'dynamic' or 'fixed' |
 | `fixedNormValues` | `[]` | If normalization is set to 'fixed', objective values are normalised by fixedNormValues, thus fixedNormValues must be a vector of length(N_objectives) |
 | `ignoreInPareto` | `[]` | Indices of cost functions for that are ignored in Pareto optimization. Ignored cost functions are added to the scalarized cost function and weighted by their default weight.|
@@ -52,7 +52,7 @@ Method to determine the Extreme Points of the optimization problem, meaning the 
 | `@initializeLex` | `'Lex'` | Minimizes one objective, sets this value as a constraint for the minimization of the next objective and continues this until all objectives are used in lexicographic order.|
 | `@initializeMWA` | `'MWA'` | Good approximization of the extreme points of a convex problem. Sets one weight to 1 and the rest to ParetoController.config.MWAweights.  |
 | `@initializeMWAN` | `'MWAN'` | Better approximization of the extreme points of a convex problem. Calculates the Utopia and Nadir point first and normalizes the optimization problem before applying MWA.|
-| [@ArbitraryFunctionHandle](Documentation/Defining-custom-pareto-evaluation-functions#defining-extreme-point-functions) | ---- | User-defined Extreme Point Function Handle. |
+| [@ArbitraryFunctionHandle](Defining-custom-pareto-evaluation-functions#defining-extreme-point-functions) | ---- | User-defined Extreme Point Function Handle. |
 
 ## Pareto Front Determination Scheme
 ```matlab
@@ -66,7 +66,7 @@ Method for the determination of Pareto-optimal points and thus the Pareto front.
 | `@determineAWDS` | `'AWDS'` | Adaptive Weight Determination Scheme: Uses the plane parameters of a hyperplane, spanned by n Pareto-optimal points as weights for the weighted sum method. |
 | `@determineNBI` | `'NBI'` | Normal Boundary Intersection: Evenly samples the Boundary Plane and projects these points in normal direction onto the Pareto front.|
 | `@determineFPBI` | `'FPBI'` | Focus Point Boundary Intersection: Uses the same scalarization technqiue as NBI, but the starting points and direction are different. As searching direction the focus vector connecting the planes midpoint with the `focusPoint` is used.  |
-| [@ArbitraryFunctionHandle](Documentation/Defining-custom-pareto-evaluation-functions#defining-front-determination-schemes) | ---- | User-defined Pareto Front Determination Scheme Function Handle|
+| [@ArbitraryFunctionHandle](Defining-custom-pareto-evaluation-functions#defining-front-determination-schemes) | ---- | User-defined Pareto Front Determination Scheme Function Handle|
 
 ## Metric Function
 ```matlab
@@ -81,4 +81,4 @@ Method for the automatic selection of a Pareto-optimal solution. The function ca
 | `@selectRoC` | `RoC` | Radius of Curvature: Selects the point with the smallest radius of curvature in the normalized objective space as the knee point. |
 | `@selectATN` | `ATN` | Angle to Neighbors: Selects the point with the smallest angle to neighbors as the knee point.|
 | `@selectAEP` | `AEP` | Angle to Extreme Points: Calculates the angle from a Pareto optimal point to the extreme points. The point with the AEP most similar to the Utopia points AEP is selected. |
-| [@ArbitraryFunctionHandle](Documentation/Defining-custom-pareto-evaluation-functions#defining-metric-functions) | ---- | User-defined Metric Function Handle|
+| [@ArbitraryFunctionHandle](Defining-custom-pareto-evaluation-functions#defining-metric-functions) | ---- | User-defined Metric Function Handle|

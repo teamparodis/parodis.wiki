@@ -56,7 +56,7 @@ Partitioning the simulation loop into an outer global loop and a inner local loo
 | `doCopyCallingScript` | `true` | Enable/disable copying script from which runSimulation() is called to 'Results/simulationName/'  |
 
 # Negotiation
-At the beginning of each global time step, before local iteration begins, a negotiation between the agents can take place. The agents each can define a negotiation callback, with which the user can define how each agent engages in the negotiation. See the [Agent documentation](Documentation/Agent#negotiation) for more detailed information about the callback.
+At the beginning of each global time step, before local iteration begins, a negotiation between the agents can take place. The agents each can define a negotiation callback, with which the user can define how each agent engages in the negotiation. See the [Agent documentation](Agent#negotiation) for more detailed information about the callback.
 
 The negotiation can happen in one of two ways:
 - A fixed call order, defined in `negotiationOrder`, where each entry in the cell array is the name of an agent. The agents' `doNegotiation` method will be called in the exact order defined in the array.
