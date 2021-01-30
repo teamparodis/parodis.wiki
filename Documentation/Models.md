@@ -24,7 +24,7 @@ The following code shows an examplary nonlinear model:
 ```matlab
 function [ode, n_x, n_u, n_d] = my_model_fun(T_s)
     ode = @(x, u, d)( [ x(1)^2 + u(1) + sin(d(1)); ...
-                        x(2) + u(2) + cos(d(1)) ] );
+                        x(2) + u(2) + cos(d(2)) ] );
     n_x = 2;
     n_u = 2;
     n_d = 2;
@@ -41,7 +41,7 @@ x_kp = @(x_k, u_k, d_k, n, params)( .. )
 function [ode, n_x, n_u, n_d] = my_model_fun(T_s)
     ode = @(x, u, d, n, params)( ...
             [ params.friction(n) * x(1)^2 + u(1) + sin(d(1));   ...
-              x(2) + u(2) + cos(d(1)) ]                         ...
+              x(2) + u(2) + cos(d(2)) ]                         ...
           );
     n_x = 2;
     n_u = 2;
