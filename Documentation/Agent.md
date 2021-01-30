@@ -118,7 +118,7 @@ State measurement in PARODIS is completely user-defined. If the callback `callba
 This callback can be useful to update coupled systems to their actual state after a simulation step.
 
 # Pareto Evaluation
-The Agent object calls the [Pareto](Pareto) object's methods for calculating the Pareto front in three steps:
-1. Call the [extreme point function](Pareto#extreme-point-function) for calculating at least n extreme points.
-2. Call the [Pareto front determination scheme](Pareto#pareto-front-determination-scheme) to calculate Pareto-optimal points on the Pareto front.
-3. Call either the [Interactivity Tool](interactivity-tool) for selecting one Pareto-optimal point or call the selected [metric function](Pareto#metric-function) for automatically choosing a suitable Pareto-optimal point.
+The Agent object calls the [Pareto](Pareto-Optimization-with-PARODIS) object's methods for calculating the Pareto front in three steps:
+1. Call the [extreme point function](Pareto-Optimization-with-PARODIS#extreme-point-function) for calculating at least n extreme points.
+2. Call the [Pareto front determination scheme](Pareto-Optimization-with-PARODIS#pareto-front-determination-scheme) to calculate Pareto-optimal points on the Pareto front.
+3. Call either the [Interactivity Tool](interactivity-tool) for selecting one Pareto-optimal point or call the selected [metric function](Pareto-Optimization-with-PARODIS#metric-function) for automatically choosing a suitable Pareto-optimal point.
