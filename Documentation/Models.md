@@ -51,8 +51,8 @@ end
 
 ## Fast Linear Representation
 These ODEs are used for building constraints, as well as calculating the predicted state trajectory over a given prediction horizon. For larger, linear systems this representation is rather inefficient, as the calculation of the predicted trajectory can be contracted into equivalent matrix-vector multiplications. Also, in some special cases, it may be possible to express the entire state trajectory efficiently, instead of splitting it into single ODEs.
-Therefore, PARODIS supports two special cases
-1. Linear systems of the form $`x(n+1|k) = A_n x(n|k) + B_n u(n|k) + S_n d(n|k)`$ can provide their matrices $`A_n`$, $`B_n`$, $`S_n`$ and return them as a fourth output argument:
+Therefore, PARODIS supports two special cases:
+Linear systems of the form $`x(n+1|k) = A_n x(n|k) + B_n u(n|k) + S_n d(n|k)`$ can provide their matrices $`A_n`$, $`B_n`$, $`S_n`$ and return them as a fourth output argument:
 ```matlab
 function [ode, n_x, n_u, n_d, linearRepresentation] = test_model(T_s)
     A = diag([ 0.1   0.05   1.01 ]);
