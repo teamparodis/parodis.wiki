@@ -12,24 +12,24 @@ Optionally, two further methods can be defined:
 ```matlab
 classdef CostFunction < handle
     % Abstract super class for implementation of cost functions
-    
+
     methods (Abstract,Static)
         % Function for introducing custom slacks
         [slacks, constraints] = getSlacks(model, agent, params)
-        
+
         % Function for introducing constraints on the slacks or custom constraints in general
-        [constraints] = getConstraint(model, agent, slacks, params)
+        [constraints] = getConstraints(model, agent, slacks, params)
 
         % Function returning an expression for the cost function
         [expr] = buildExpression(x, u, d, params, Ns, slacks)
     end
-    
+
     methods (Static)
         % Optional function for expression for a single scenario
         function [exprSingle] = buildExpressionSingleScen(x, u, d, params, slacks)
             exprSingle = [];
         end
-        
+
         function [horizon] = evaluateHorizon(x, u, d, params, slacks)
             % horizon = evaluateHorizon(x, u, d, params, slacks)    
             %   optional function that calculates l_i for each point in the
@@ -40,7 +40,7 @@ classdef CostFunction < handle
             % d         cell array with scenarios of dPred
             % params    parameters
             % slacks    slacks
-            
+
             horizon = NaN(1, size(u, 2));
         end
     end
