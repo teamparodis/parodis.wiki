@@ -7,7 +7,7 @@ PARODIS efficiently manages the symbolic representation and uses the `optimizer`
 
 In PARODIS, a simulation consists of multiple agents, where each agent represents it's own (sub)system with it's own model and corresponding controller. At the beginning of each global simulation step, these agents can interact and exchange information, e.g. for consensus algorithms or hierarchical information exchange. In PARODIS, this interaction is called a *negotiation*. After this negotiation, the actual time steps of the agent are executed.
 
-The model representation, which is the basis of each agent's system, is a symbolic state space model, with a state $`x`$, a control input $`u`$ and a disturbance input $`d`$.
+The model representation, which is the basis of each agent's system, is a symbolic state space model, with a state ![formula](https://render.githubusercontent.com/render/math?math=x), a control input ![formula](https://render.githubusercontent.com/render/math?math=u) and a disturbance input ![formula](https://render.githubusercontent.com/render/math?math=d).
 The model contains symbolic expressions of state trajectory for each scenario x, symbolic expression for each disturbance d and symbolic expression for the control input u.
 A model is defined by a function that returns an ordinary difference equation for each time step within the agent's prediction horizon.
 
