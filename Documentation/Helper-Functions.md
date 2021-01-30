@@ -4,6 +4,7 @@ The PARODIS framework defines a number of helper functions, that are not part of
 - [extractScenario](Helper-Functions#extractscenario)
 - [mergeStruct](Helper-Functions#mergestruct)
 - [eval_const](Helper-Functions#eval_const)
+- [eval_parameter](Helper-Functions#eval_parameter)
 - [getDataFromSource](Helper-Functions#getdatafromsource)
 
 ## createAgent
