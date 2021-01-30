@@ -1,6 +1,6 @@
 # Models
 - [Parameter-variant systems](#parameter-variant-systems)
-- [Fast Linear Representation](#fast-linear-represenation)
+- [Fast Linear Representation](#fast-linear-representation)
     - [Parameter-variant](#parameter-variant)
 - [Fast representation for nonlinear (parameter-variant) systems](#fast-representation-for-nonlinear-parameter-variant-systems)
 - [Internal Model Represenation](#internal-model-representation)
