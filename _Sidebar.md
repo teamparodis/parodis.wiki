@@ -20,6 +20,7 @@
 * [Interactivity Tool](Interactivity-Tool)
 
 **Modules**
+* [Simulation](Simulation)
 * [Agent](Agent)
 * [Model](Models)
 * [Controllers](Controller)

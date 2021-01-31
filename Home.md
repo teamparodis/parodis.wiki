@@ -38,6 +38,7 @@ Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with whi
 - [Setting up an Agent](#setting-up-an-agent)
     - [Evaluation functions](#evaluation-functions)
 - [Setting up a Simulation](#setting-up-a-simulation)
+   - [Restoring a Simulation](#restoring-a-simulation)
 - [Setting up Figures](#setting-up-figures)
 
 ## Prerequisites
@@ -293,8 +294,6 @@ agent = createAgent('testAgent', @create_ansatz_handle, x0);
 % changing configuration parameters
 agent.config.solver = 'quadprog';
 agent.config.debugMode = true;
-agent.config.pareto.calculatePareto = true;
-agent.config.pareto.metricFunction = 'RoC';
 
 % setting callbacks
 agent.callbackMeasurement = @my_measurement_callback;
@@ -333,6 +332,7 @@ Evaluation functions are added directly to the agent
 agent.addEvalFunction(name, function_handle[, scenarioDependent = false])
 ```
 If the evaluation function is scenario dependent, set the corresponding argument to true. Otherwise, PARODIS will only evaluate the eval function for the first scenario (and use this value for all scenarios).
+
 ----
 ## Setting up a Simulation
 Simulations are configured and represented using an instance of the Simulation class.
@@ -364,6 +364,9 @@ llAgent = createAgent('LL', @create_ll_ansatz, [0 0 0 0 0]');
 sim = Simulation('testsimulation', 24*60);
 % set simulation configuration
 sim.config.livePlot = true;
+% automatically save simulation progress every 10 time steps
+sim.config.autoSave = 10;
+
 sim.addAgents(hlAgent, llAgent);
 sim.negotiationOrder = {'hl', 'll', 'hl'};
 
@@ -384,15 +387,31 @@ The flow of a simulation is pretty straight forward:
 6. Final update of plots
 7. Store history
 
+### Simulation Results
+Per default, the simulation results will be stored in a sub directory `Results/NAME_OF_THE_SIMULATION_YYYYMMDD` of the directory from which the simulation was started, so for the example above `Results/testsimulation_20210131`.
+Each agent has its own subdirectory, in which will be stored (as CSV):
+* The state, input and disturbance trajectories (`x.csv`, `u.csv`, `d.csv`)
+* The results of each eval function, `eval_NAME.csv`
+* The results of each cost function, `costs_NAME.csv`
+* The RNG seeds of the agent `timestep_seeds.csv`
+* The simulation time vector in agent time `time.csv`
+* The agent's and controller's configuration in human readable format `config.txt`
+* The Pareto optimization results, so fronts, parameters etc., in the subdirectory `pareto`, see [Pareto Optimization with PARODIS](Pareto-Optimization-with-PARODIS)
+
+Those plots which are configured to be stored will stored in `Results/NAME_OF_THE_SIMULATION_YYYYMMDD/plots`.
+
+For more information about the simulation instance, about how results are stored etc, see [Simulation](Simulation).
+
+### Restoring a Simulation
 Another feature of PARODIS is, that if a simulation should end prematurely (MATLAB crash, solver crash, manual cancellation), you can restore the simulation and continue the simulation from a specified simulation time. This can be done by simply replacing the line
 ```matlab
 sim.runSimulation();
 ```
 by
 ```matlab
-sim.restoreSimulation( directory, T_start );
+sim.restoreSimulation( directory, k_start );
 ```
-where directory in this case would be something like `"testsimulation_20200907_145030"`, and T_start can be any time smaller than the time at which the simulation ended.
+where directory in this case would be something like `"testsimulation_20200907_145030"`, and `k_start` the time step from which on to restore the simulation.
 
 Restoring the simulation is done by reading the stored history into the configured objects (entries default to `NaN` if they should be missing) and by setting the RNG seeds to the ones of the stored simulation, so that any random number generating functions will behave consistently.
 
@@ -426,9 +445,9 @@ fig1.addLine(agent1, 'x', [1], 1, {'x1: blau'}, [], {'Color', 'blue'}, {'Color',
 fig1.setYLabel(1, 'Power in kW', 'left', {'FontSize', 12, 'Color', 'magenta'})
 fig1.setYLabel(1, 'State of Charge', 'right', {'FontSize', 12, 'Color', 'blue'})
 
-% addColorMap(agent, variable, variableIndexArray, subplotIndex, ...
+% addHeatmap(agent, variable, variableIndexArray, subplotIndex, ...
 %             scenario, optionsReal, optionsPred)
-fig1.addColorMap(agent1, 'x', [1 3], 2, [], {}, {});
+fig1.addHeatmap(agent1, 'x', [1 3], 2, [], {}, {});
 fig1.setYLabel(2, 'EV Number')
 
 % if no index is given, xLabel for all subplots is set
