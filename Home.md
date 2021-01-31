@@ -17,7 +17,7 @@ Cost functions are classes, that can yield scalar symbolic expression for costs 
 Cost functions can introduce additional constraints and slack variables for an enhanced (economic) optimization problem formulation.
 
 Since PARODIS offers the functionality of Pareto optimal MPC, multiple cost functions can be added to the controller.
-These cost functions can be weighted against each other; either manually, as is the classical approach in (economic) MPC, or dynamically by [Pareto evaluation](Pareto-Evaluation).
+These cost functions can be weighted against each other; either manually, as is the classical approach in (economic) MPC, or dynamically by [Pareto evaluation](Pareto-Optimization-with-PARODIS).
 
 PARODIS also allows the definition of evaluation functions, which are called to evaluate both the current prediction horizon as well as a performed simulation step. This allows for a live evaluation of the simulation, making a posteriori analysis easier and faster.
 
@@ -149,7 +149,7 @@ The `SymbolicController` is best suited for smaller problems with few scenarios 
 
 Initially, you should try using the `SymbolicController` if you don't want to use Pareto optimization, and if model compilation/evaluation is slow, switch to the `ExplicitController`. Also the `ExplicitController` may be better suited while implementing a new problem, as it is more transparent for debugging.
 
-Regarding Pareto optimization and using the `ParetoController`, refer to [Pareto optimization](#) and the documentation of the controller itself [`ParetoController`](ParetoController).
+Regarding Pareto optimization and using the `ParetoController`, refer to [Pareto optimization](Pareto-Optimization-with-PARODIS) and the documentation of the controller itself [`ParetoController`](ParetoController).
 
 ### Adding Parameters
 PARODIS works with a symbolic representation of the MPC optimization problem. MPC problems often depend on time variant parameters in the cost functions. To support this, you can add parameters to your problem. These parameters can be accessed by their name and used in constraint, cost functions, and evaluation functions.
