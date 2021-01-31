@@ -32,6 +32,7 @@
 * Plotting
   - [Figure](Figure)
   - [TimeSeries](TimeSeries)
+  - [ParetoPlot](ParetoPlot)
 
 **Other**
 * [Logging](Logging)
