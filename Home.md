@@ -54,7 +54,7 @@ In order to solve optimisation problems, YALMIP interfaces a wide [variety of so
 ## Installing PARODIS
 Installing and setting up PARODIS is quite straight forward. First, install YALMIP according to its [install instructions](https://yalmip.github.io/tutorial/installation/) and install any solvers you may need.
 
-To install PARODIS, [download](#) the latest release or clone this repository to your desired destination. Then, open MATLAB and run the install script. This script will add the correct directories to your MATLAB path and check if YALMIP is installed.
+To install PARODIS, [download](https://github.com/teamparodis/parodis/releases/) the latest release or clone this repository to your desired destination. Then, open MATLAB and run the install script. This script will add the correct directories to your MATLAB path and check if YALMIP is installed.
 
 ```matlab
 cd YourPARODISdirectoryGoesHere
