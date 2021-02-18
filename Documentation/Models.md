@@ -3,6 +3,8 @@
 - [Fast Linear Representation](#fast-linear-representation)
     - [Parameter-variant](#parameter-variant)
 - [Fast representation for nonlinear (parameter-variant) systems](#fast-representation-for-nonlinear-parameter-variant-systems)
+- [Using a Model](#using-a-model)
+    - [Parameter-variant models](#parameter-variant-models)
 - [Internal Model Represenation](#internal-model-representation)
 
 A model is a symbolic representation of the state trajectory over the horizon, together with a symbolic representation of the input u and the disturbances d. A model is defined by a set of ordinary difference equations for the states that yield $`x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))`$, to build the symbolic expressions for the state trajectory in multiple scenarios. Since PARODIS defines a prediction horizon by the time steps within the horizon, each time step has it's own associated ODE $`f_n(\cdot)`$.
@@ -30,6 +32,7 @@ function [ode, n_x, n_u, n_d] = my_model_fun(T_s)
     n_d = 2;
 end
 ```
+
 
 ## Parameter-Variant Systems
 PARODIS also supports parameter-variant (nonlinear) models. For a parameter-variant system, the ODEs can take a fourth and fifth argument, namely the time step within the horizon `n` and the struct of available parameters `params`
@@ -120,6 +123,25 @@ function [ode, n_x, n_u, n_d, x_flat] = my_model_fun(T_s, T_s_all)
     x_flat = @(x0, u_flat, d_flat, params)( some compact represenation );
 end
 ```
+
+## Using a Model
+After having defined a model function, models can be used/created using the `createModel` function. This will generate a struct containing a symbolic model representation and information about the ODEs and the model, see [internal model representation](#internal-model-representation).
+```matlab
+model = createModel( @my_model_fun, T_s, numScenarios, implicitPrediction );
+```
+
+If the argument `implicitPrediction` is set to false, the state trajectory $`x_s(n|k)`$ will be expressed directly in terms of $`x_s(n+1|k) = f_n(x_s(n|k), u(n|k), d_s(n|k))`$, so it will be a symbolic expression of $`u(n|k)`$ and $`d_s(n|k)`$. If it is set to true, the prediction will be expressed implicitly, meaning that the prediction dynamics will be represented by equality constraints $`x_s(n+1|k) == f_n(x_s(n|k), u(n|k), d_s(n|k))`$. Depending on your model, it may make sense to use the implicit prediction form, as it can help with problem conditioning.
+
+### Parameter-variant models
+**Note:** If you are using a parameter-variant model description, you must call `createModel` only after you have defined your controller and parameters and provide a 5th input argument to `createModel`, namely the controller instance you are using:
+```matlab
+controller = SymbolicController( numScenarios ); % or ExplicitController, ParetoController
+controller.addParam( ... );
+...
+model = createModel( @my_model_fun, T_s, numScenarios, implicitPrediction, controller );
+```
+This is necessary, because the controller manages the symbolic variables for the parameters, on which the symbolic model description depends in a parameter-variant system.
+
 
 ## Internal Model Representation
 Internally, in PARODIS a model is stored in a struct of the following structure:
