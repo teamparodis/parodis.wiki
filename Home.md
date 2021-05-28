@@ -317,7 +317,7 @@ Evaluation functions must not necessarily make sense to be defined for both valu
 
 As an example, here an implementation of an evaluation function that returns the value of a slack variable:
 ```matlab
-function [value] = eval_function_get_slack_variable(agent, simulation, predict)
+function [value] = eval_function_get_slack_variable(agent, simulation, predict, scenario)
     if predict
          value = abs( agent.status.slackVariables.my_slack );
     else
