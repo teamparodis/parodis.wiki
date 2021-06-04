@@ -66,7 +66,7 @@ Method for the determination of Pareto-optimal points and thus the Pareto front.
 | `@determineAWDS` | `'AWDS'` | Adaptive Weight Determination Scheme: Uses the plane parameters of a hyperplane, spanned by n Pareto-optimal points as weights for the weighted sum method. |
 | `@determineNBI` | `'NBI'` | Normal Boundary Intersection: Evenly samples the Boundary Plane and projects these points in normal direction onto the Pareto front.|
 | `@determineFPBI` | `'FPBI'` | Focus Point Boundary Intersection: Uses the same scalarization technqiue as NBI, but the starting points and direction are different. As searching direction the focus vector connecting the planes midpoint with the `focusPoint` is used.  |
-| `@determineASBI` | `'ASBI'` | Adaptive Search Boundary Intersection: Recursive Boundary Intersection Method, where the starting point is calculated as the mean of k known Pareto optimal points and the search direction as the normal vector of their connection line. Best applied for two objectives. |
+| `@determineASBI` | `'ASBI'` | Adaptive Search Boundary Intersection: Recursive Boundary Intersection Method, where the starting point is calculated as the mean of k known Pareto optimal points and the search direction as the normal vector of the connecting hyperplane. Best applied for two objectives. |
 | [@ArbitraryFunctionHandle](Defining-custom-pareto-evaluation-functions#defining-front-determination-schemes) | ---- | User-defined Pareto Front Determination Scheme Function Handle|
 
 ## Metric Function
