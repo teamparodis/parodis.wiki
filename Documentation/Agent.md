@@ -1,6 +1,6 @@
 # Description
 ```matlab
-agent = Agent(name, model, controller, T_s, x0);
+agent = Agent(name, model, controller, T_s, x0, uPrev_0 = zeros(n_u, 1));
 ```
 
 An agent handles the actual execution of the simulation of a model and controller. In this sense, it also tracks the simulation history (i.e. state trajectory, inputs and realised disturbances) as well as the current simulation state.

@@ -176,10 +176,11 @@ There are three options for adding constraints.
 ```matlab
 controller.addBoxConstraint( variable = "x"/"u", indexes, lb, ub);
 ```
-- Delta constraints are constraints on the difference $`\Delta x(n|k) = x(n+1|k) - x(n|k)`$ (or $`u`$ respectively), again set equally for all scenarios and the entire horizon. The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
+- Delta constraints are constraints on the difference $`\Delta x(n|k) = x(n+1|k) - x(n|k)`$  (or $`u`$ respectively), again set equally for all scenarios and the entire horizon. For the delta constraints on the state, `n = 0, ..., N_pred` applies. On the input, `n = 0, ..., N_pred - 1` respectively. Note, that for `du(0|k) = u(0|k) - u(k-1)` the input `u(k-1)` of the previous time step is automatically provided by PARODIS. At simulation start `k = 0`, PARODIS will either assume `u(k-1)` to be zero, or use an initial value provided to the `Agent` constructor (see [Agent][agent]). The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
 ```matlab
-controller.addDeltaConstraint( variable = "dx"/"du", indexes, lb, ub,  dT)
+controller.addDeltaConstraint( variable = "dx"/"du", indexes, lb, ub, dT)
 ```
+
 - Free constraint expressions, that can express any valid constraint
 ```matlab
 controller.addConstraint( constraint );
@@ -278,8 +279,9 @@ There are two ways to create an agent:
 ```matlab
 % horizon time steps
 T_s = [ .. .. .. ]
-agent = Agent(name, model, controller, T_s, x0);
+agent = Agent(name, model, controller, T_s, x0, uPrev_0 = zeros(n_u, 1));
 ```
+Optionally, you can provide an initial value for the input `u` as well, which will is considered at `k = 0` for any constraints on the difference `du(0|k) = u(0|k) - u(k-1)`. By default, this initial value is set to the zero vector.
 - Creating an agent using `createAgent`, providing a name, an ansatz-handle (which creates a model, a controller and an associated T_s), and a value for the initial state of the system
 ```matlab
 agent = createAgent(name, @create_ansatz_handle, x0, implicitPrediction);
