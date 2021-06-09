@@ -176,7 +176,7 @@ There are three options for adding constraints.
 ```matlab
 controller.addBoxConstraint( variable = "x"/"u", indexes, lb, ub);
 ```
-- Delta constraints are constraints on the difference $`\Delta x(n|k) = x(n+1|k) - x(n|k)`$  (or $`u`$ respectively), again set equally for all scenarios and the entire horizon. For the delta constraints on the state, `n = 0, ..., N_pred` applies. On the input, `n = 0, ..., N_pred - 1` respectively. Note, that for `du(0|k) = u(0|k) - u(k-1)` the input `u(k-1)` of the previous time step is automatically provided by PARODIS. At simulation start `k = 0`, PARODIS will either assume `u(k-1)` to be zero, or use an initial value provided to the `Agent` constructor (see [Agent][agent]). The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
+- Delta constraints are constraints on the difference $`\Delta x(n|k) = x(n+1|k) - x(n|k)`$  (or $`u`$ respectively), again set equally for all scenarios and the entire horizon. For the delta constraints on the state, `n = 0, ..., N_pred` applies. On the input, `n = 0, ..., N_pred - 1` respectively. Note, that for `du(0|k) = u(0|k) - u(k-1)` the input `u(k-1)` of the previous time step is automatically provided by PARODIS. At simulation start `k = 0`, PARODIS will either assume `u(k-1)` to be zero, or use an initial value provided to the `Agent` constructor (see [Agent](Agent)). The argument `dT` defines the time difference to which the delta constraint's lb/ub relate. This is necessary, since the time steps within the horizon are not necessarily equidistant.
 ```matlab
 controller.addDeltaConstraint( variable = "dx"/"du", indexes, lb, ub, dT)
 ```
