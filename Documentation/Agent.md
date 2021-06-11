@@ -39,7 +39,7 @@ As all main PARODIS classes, the Agent class derived off the `handle` class, mea
 | `verboseOptimizer` | `false` | If true, the `optimizer` flags `debug = 1` and `verbose = 2` will be set, independently of `debugMode` |
 | `pauseOnError` | `false` | If set to `'on'`, simulation will pause right after plotting, if solver code returned from `getOptimalInput` is not `0` (successfully solved). Alternatively, can be set to pause only on specific codes, e.g. `pauseOnError = 12` (see [solver codes](https://yalmip.github.io/command/yalmiperror/)) |
 | `solverOptions` | `{}` | List of additional (solver) options that will be passed so [`sdpsettings`](https://yalmip.github.io/command/sdpsettings/) when initialising the controller (e.g. `{'quadprog.maxIter', 1000}`) |
-| `reuseNegotiationResult` | If agent engages in negotiation and has derived an optimal input, if this flag is set to `true`, this result will be reused in the agent's `doStep` |
+| `reuseNegotiationResult` | `false` | If agent engages in negotiation and has derived an optimal input, if this flag is set to `true`, this result will be reused in the agent's `doStep` |
 | `doParetoOnlyOnce` | `false` | If the `ParetoController` is used an this flag is set to `true`, pareto evaluation will only be done once in a given timestep, meaning that if agent is called multiple times during negotiation, only the first call will result in a pareto evaluation |
 
 # History
@@ -47,7 +47,7 @@ In the agent's history struct, all realised simulation values are stored. This i
 
 The history is used to store and access the actual state of the system. Thus, it is updated only within doStep of the agent, when the derived input will be applied to the system together with the actual disturbance. The resulting state is stored into the history, together with the input, disturbance, the value of the evaluation function calculated on this resulting state.
 
-An agent's history is also acccessed by the figures to plot depending plots.
+An agent's history is also accessed by the figures to plot depending plots.
 
 | Field | Description |
 | ------ | ------ |
