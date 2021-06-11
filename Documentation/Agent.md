@@ -19,6 +19,7 @@ As all main PARODIS classes, the Agent class derived off the `handle` class, mea
 | `controller` | A [Controller](controller) object, used for deriving an optimal input trajectory and for disturbance prediction |
 | `model` | A [model struct](Helper-Functions#createmodel), containing the respective model |
 | [`history`](#history) | struct containing the simulation history |
+| [`virtualHistory`](#virtual-history) | struct containing the virtual simulation history |
 | [`config`](#configuration) | struct containing the agent's configuration |
 | [`status`](#status) | struct containing the current status |
 | `previousStatus` | struct containing the status of the previous timestep |
@@ -39,7 +40,7 @@ As all main PARODIS classes, the Agent class derived off the `handle` class, mea
 | `verboseOptimizer` | `false` | If true, the `optimizer` flags `debug = 1` and `verbose = 2` will be set, independently of `debugMode` |
 | `pauseOnError` | `false` | If set to `'on'`, simulation will pause right after plotting, if solver code returned from `getOptimalInput` is not `0` (successfully solved). Alternatively, can be set to pause only on specific codes, e.g. `pauseOnError = 12` (see [solver codes](https://yalmip.github.io/command/yalmiperror/)) |
 | `solverOptions` | `{}` | List of additional (solver) options that will be passed so [`sdpsettings`](https://yalmip.github.io/command/sdpsettings/) when initialising the controller (e.g. `{'quadprog.maxIter', 1000}`) |
-| `reuseNegotiationResult` | If agent engages in negotiation and has derived an optimal input, if this flag is set to `true`, this result will be reused in the agent's `doStep` |
+| `reuseNegotiationResult` | `false` | If agent engages in negotiation and has derived an optimal input, if this flag is set to `true`, this result will be reused in the agent's `doStep` |
 | `doParetoOnlyOnce` | `false` | If the `ParetoController` is used an this flag is set to `true`, pareto evaluation will only be done once in a given timestep, meaning that if agent is called multiple times during negotiation, only the first call will result in a pareto evaluation |
 
 # History
@@ -47,7 +48,7 @@ In the agent's history struct, all realised simulation values are stored. This i
 
 The history is used to store and access the actual state of the system. Thus, it is updated only within doStep of the agent, when the derived input will be applied to the system together with the actual disturbance. The resulting state is stored into the history, together with the input, disturbance, the value of the evaluation function calculated on this resulting state.
 
-An agent's history is also acccessed by the figures to plot depending plots.
+An agent's history is also accessed by the figures to plot depending plots.
 
 | Field | Description |
 | ------ | ------ |
@@ -56,13 +57,15 @@ An agent's history is also acccessed by the figures to plot depending plots.
 | `d` | Matrix $`n_d \times N_{simulation}`$ containing the disturbances applied to the system |
 | `evalValues` | `struct` where each field contains a $`1 \times N_{simulation}`$ vector containing the results of the respective eval function |
 | `costs` | `struct` where each field contains a $`1 \times N_{simulation}`$ vector containing the results of the respective cost function |
-| `weights` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the weights of each cost function |
 | `simulationTime` | Matrix $`1 \times N_{simulation}`$ containing the agent's simulation time |
 | `pareto` | `struct` with pareto history, all fields are empty if pareto evaluation is deactivated |
 | `pareto.fronts` | Cell array containing the retrieved pareto front at each timestep |
-| `pareto.weights` | Cell array containing the weights corresponding to the points on the front at each timestep |
+| `pareto.paretoParameters` | Cell array containing the parameters corresponding to the points on the front at each timestep |
 | `pareto.utopias` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the utopia points of each front |
 | `pareto.nadir` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the nadir points of each front |
+
+## Virtual History
+The virtual history tracks the history that would have occured if only `dPred` was applied in each step, and no state measurement occured. It contains the same fields as the real history, excluding the `pareto` struct.
 
 # Status
 In the status struct, all predictions and assumed values of the current timestep are stored. The status is first set by doNegotiation, if negotiation is performed. It remains set until right after the actual simulation step is performed and the history updated. Afterwards, alle fields except `k` are cleared, and `k` is increased by one.

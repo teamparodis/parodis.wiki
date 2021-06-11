@@ -25,9 +25,11 @@ Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with whi
 
 --------
 ## Overview
-- [Prerequisites](#prerequisites)
-- [Installing PARODIS](#installing-parodis)
-- [Creating an Ansatz](#creating-an-ansatz)
+- [Getting Started](#getting-started)
+  - [Overview](#overview)
+  - [Prerequisites](#prerequisites)
+  - [Installing PARODIS](#installing-parodis)
+  - [Creating an Ansatz](#creating-an-ansatz)
     - [What is a Scenario](#what-is-a-scenario)
     - [Choosing a Controller](#choosing-a-controller)
     - [Adding Parameters](#adding-parameters)
@@ -35,11 +37,13 @@ Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with whi
     - [Cost Functions](#cost-functions)
     - [Adding Slack Variables independently of Cost Functions](#adding-slack-variables-independently-of-cost-functions)
     - [Disturbance Sources](#disturbance-sources)
-- [Setting up an Agent](#setting-up-an-agent)
+  - [Setting up an Agent](#setting-up-an-agent)
     - [Evaluation functions](#evaluation-functions)
-- [Setting up a Simulation](#setting-up-a-simulation)
-   - [Restoring a Simulation](#restoring-a-simulation)
-- [Setting up Figures](#setting-up-figures)
+  - [Setting up a Simulation](#setting-up-a-simulation)
+    - [Simulation Results](#simulation-results)
+    - [History and Virtual History](#history-and-virtual-history)
+    - [Restoring a Simulation](#restoring-a-simulation)
+  - [Setting up Figures](#setting-up-figures)
 
 ## Prerequisites
 PARODIS is compatible with MATLAB 2020a down to MATLAB 2018a. 2018a is the lowest version PARODIS has been tested with.
@@ -391,7 +395,7 @@ The flow of a simulation is pretty straight forward:
 
 ### Simulation Results
 Per default, the simulation results will be stored in a sub directory `Results/NAME_OF_THE_SIMULATION_YYYYMMDD` of the directory from which the simulation was started, so for the example above `Results/testsimulation_20210131`.
-Each agent has its own subdirectory, in which will be stored (as CSV):
+Each agent has its own subdirectory, in which the history will be stored (as CSV):
 * The state, input and disturbance trajectories (`x.csv`, `u.csv`, `d.csv`)
 * The results of each eval function, `eval_NAME.csv`
 * The results of each cost function, `costs_NAME.csv`
@@ -400,9 +404,19 @@ Each agent has its own subdirectory, in which will be stored (as CSV):
 * The agent's and controller's configuration in human readable format `config.txt`
 * The Pareto optimization results, so fronts, parameters etc., in the subdirectory `pareto`, see [Pareto Optimization with PARODIS](Pareto-Optimization-with-PARODIS)
 
+The virtual history will be stored in the subdirectory `virtual`. See the next paragraph for an explanation of the virtual history 
+
 Those plots which are configured to be stored will stored in `Results/NAME_OF_THE_SIMULATION_YYYYMMDD/plots`.
 
 For more information about the simulation instance, about how results are stored etc, see [Simulation](Simulation).
+
+### History and virtual history
+PARODIS keeps two different histories: The true history and the virtual history.
+The true history is the history of actually realised states, inputs and disturbances and thus costs and evaluation results. I.e. that what happens, when the real disturbance $`d`$ is applied to the system and/or when the history was manipulated in `measureState`. This history is stored in `agent.history`.
+
+Contrary to that, the virtual history, stored in `agent.virtualHistory` tracks the history that would have occured if only `dPred` was applied in each step, and no state measurement occured.
+
+This is very useful to track differences between predicted and realised behaviour.
 
 ### Restoring a Simulation
 Another feature of PARODIS is, that if a simulation should end prematurely (MATLAB crash, solver crash, manual cancellation), you can restore the simulation and continue the simulation from a specified simulation time. This can be done by simply replacing the line
