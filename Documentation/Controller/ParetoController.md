@@ -22,6 +22,7 @@ The `ParetoController` is interfaced almost identically to the other controller 
 | ------ | ------ | ------ |
 | `drMin` | `0.2` | Minimal distance ratio, controls resolution of pareto front by predicting future changes |
 | `dr2allMin` | `0.2`| Minimal distance to already found points, controls resolution of pareto front by discarding points with a lower distance to at least one other point |
+| `printSolverStatus` | `true`| Decide whether to log feasibility messages in the log file (`true`) or print them as a MATLAB warning (`false`) |
 | `minRatioWeights` | `1e-5` | Minimal ratio of weights as results in AWDS to prevent numerical errors |
 | `focusPoint` | `0` | Focus point for the FPBI defining the search direction, with `0` marking the utopia point |
 | `MWAweights` | `5e-4` | Lower weight for MWA and MWAN to approximate the extreme points |
