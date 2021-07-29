@@ -10,6 +10,9 @@ This prepared problem is then solved using YALMIP's `optimize(Constraints,Object
 
 Of course, this scalability and transparency comes at the price of this controller being comparatively slow for small models. It is recommended to use the `ExplicitController` while implementing new models and cost functions, and to then try using the `SymbolicController`, as both can be used interchangeably and the `SymbolicController` can increase simulation speed dramatically for smaller models.
 
+## Configuration#
+By setting the config value `config.warmstart` to true, warmstart will be applied. This means that the initial guesses for the current iterations input are set to the predicted input of the previous iteration. This is useful for non-linear optimization problems to get more consistent inputs. For further information, refer to [YALMIP's warmstarting entry](https://yalmip.github.io/warmstart "YALMIP warmstart").
+
 ## Free constraints using `addConstraint`
 When using the `ExplicitController`, it is recommended that free constraint expression using `addConstraint` are wrapped into a function, instead of adding a YALMIP constraint expression directly. For clarification:
 
