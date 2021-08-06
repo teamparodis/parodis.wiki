@@ -135,6 +135,7 @@ controller.addCostFunction("co2_emissions", CO2EmissionsCostFunction);
 controller.predDisturbanceSource = @my_disturbance_source;
 controller.realDisturbanceSource = './data/real_disturbances.csv';
 ```
+Note that it is not necessary to wrap everything into an ansatz function, but it is very much recommended, especially if you have more than one ansatz you want to test out with your agent or if you are dealing with multiple agents.
 
 ### What is a Scenario
 An important expression in PARODIS language is the scenario. A scenario $`s`$ is the combination of one set of disturbance predictions $`[d_s(0|k),\ \dots,\ d_s(N_{pred}-1|k)]`$ that is generated at each time step $`k`$, the resulting state trajectory $`[x_s(0|k),\ \dots,\ x_s(N_{pred}|k)]`$, and a set of parameter values. In PARODIS, it is assumed that the same optimal input $`u`$ is applied in each scenario.
@@ -286,17 +287,15 @@ T_s = [ .. .. .. ]
 agent = Agent(name, model, controller, T_s, x0, uPrev_0 = zeros(n_u, 1));
 ```
 Optionally, you can provide an initial value for the input `u` as well, which will is considered at `k = 0` for any constraints on the difference `du(0|k) = u(0|k) - u(k-1)`. By default, this initial value is set to the zero vector.
-- Creating an agent using `createAgent`, providing a name, an ansatz-handle (which creates a model, a controller and an associated T_s), and a value for the initial state of the system
-```matlab
-agent = createAgent(name, @create_ansatz_handle, x0, implicitPrediction);
-```
 
 **The first time step in the horizon time steps defines the agent's simulation time step.**
 
 After creating an agent, you should configure it to your needs, by setting the configuration and adding evaluation functions accordingly, as well as setting the callbacks for state measurement and negotiation.
 
 ```matlab
-agent = createAgent('testAgent', @create_ansatz_handle, x0);
+[model, controller, T_s, numScenarios] = create_my_ansatz();
+agent = Agent('my_agent', model, controller, T_s, x0);
+
 % changing configuration parameters
 agent.config.solver = 'quadprog';
 agent.config.debugMode = true;
@@ -364,8 +363,11 @@ clear all;
 % should always be called before defining and running another simulation
 yalmip('clear');
 
-hlAgent = createAgent('HL', @create_hl_ansatz, [0 0 0]');
-llAgent = createAgent('LL', @create_ll_ansatz, [0 0 0 0 0]');
+[hlModel, hlController, T_s_h] = create_hl_ansatz();
+hlAgent = Agent('HL', hlModel, hlController, T_s_h, [0 0 0]');
+
+[llModel, llController, T_s_l] = create_ll_ansatz();
+llAgent = createAgent('LL', llModel, llController, T_s_l, [0 0 0 0 0]');
 
 sim = Simulation('testsimulation', 24*60);
 % set simulation configuration
