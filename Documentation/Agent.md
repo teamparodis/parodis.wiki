@@ -19,6 +19,7 @@ As all main PARODIS classes, the Agent class derived off the `handle` class, mea
 | `controller` | A [Controller](controller) object, used for deriving an optimal input trajectory and for disturbance prediction |
 | `model` | A [model struct](Helper-Functions#createmodel), containing the respective model |
 | [`history`](#history) | struct containing the simulation history |
+| [`virtualHistory`](#virtual-history) | struct containing the virtual simulation history |
 | [`config`](#configuration) | struct containing the agent's configuration |
 | [`status`](#status) | struct containing the current status |
 | `previousStatus` | struct containing the status of the previous timestep |
@@ -56,13 +57,15 @@ An agent's history is also accessed by the figures to plot depending plots.
 | `d` | Matrix $`n_d \times N_{simulation}`$ containing the disturbances applied to the system |
 | `evalValues` | `struct` where each field contains a $`1 \times N_{simulation}`$ vector containing the results of the respective eval function |
 | `costs` | `struct` where each field contains a $`1 \times N_{simulation}`$ vector containing the results of the respective cost function |
-| `weights` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the weights of each cost function |
 | `simulationTime` | Matrix $`1 \times N_{simulation}`$ containing the agent's simulation time |
 | `pareto` | `struct` with pareto history, all fields are empty if pareto evaluation is deactivated |
 | `pareto.fronts` | Cell array containing the retrieved pareto front at each timestep |
-| `pareto.weights` | Cell array containing the weights corresponding to the points on the front at each timestep |
+| `pareto.paretoParameters` | Cell array containing the parameters corresponding to the points on the front at each timestep |
 | `pareto.utopias` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the utopia points of each front |
 | `pareto.nadir` | Matrix $`N_{simulation} \times N_{objectives}`$ containing the nadir points of each front |
+
+## Virtual History
+The virtual history tracks the history that would have occured if only `dPred` was applied in each step, and no state measurement occured. It contains the same fields as the real history, excluding the `pareto` struct.
 
 # Status
 In the status struct, all predictions and assumed values of the current timestep are stored. The status is first set by doNegotiation, if negotiation is performed. It remains set until right after the actual simulation step is performed and the history updated. Afterwards, alle fields except `k` are cleared, and `k` is increased by one.

@@ -1,18 +1,10 @@
 The PARODIS framework defines a number of helper functions, that are not part of any of the PARODIS classes.
-- [createAgent](Helper-Functions#createagent)
 - [createModel](Helper-Functions#createmodel)
 - [extractScenario](Helper-Functions#extractscenario)
 - [mergeStruct](Helper-Functions#mergestruct)
 - [eval_const](Helper-Functions#eval_const)
 - [eval_parameter](Helper-Functions#eval_parameter)
 - [getDataFromSource](Helper-Functions#getdatafromsource)
-
-## createAgent
-```matlab
-agent = createAgent(name, ansatzHandle, x0, implicitPrediction)
-```
-
-This helper function first retrieves model and controller from the ansatz handle and then instantiates an agent from that, together with the given name and initial state x0. Argument `implicitPrediction` will be passed to `createModel` and determines if the implicit or explicit prediction form should be used.
 
 ## createModel
 ```matlab

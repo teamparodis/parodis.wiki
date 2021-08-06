@@ -25,9 +25,11 @@ Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with whi
 
 --------
 ## Overview
-- [Prerequisites](#prerequisites)
-- [Installing PARODIS](#installing-parodis)
-- [Creating an Ansatz](#creating-an-ansatz)
+- [Getting Started](#getting-started)
+  - [Overview](#overview)
+  - [Prerequisites](#prerequisites)
+  - [Installing PARODIS](#installing-parodis)
+  - [Creating an Ansatz](#creating-an-ansatz)
     - [What is a Scenario](#what-is-a-scenario)
     - [Choosing a Controller](#choosing-a-controller)
     - [Adding Parameters](#adding-parameters)
@@ -35,11 +37,13 @@ Furthermore, PARODIS has a powerful and easy-to-use plotting interface, with whi
     - [Cost Functions](#cost-functions)
     - [Adding Slack Variables independently of Cost Functions](#adding-slack-variables-independently-of-cost-functions)
     - [Disturbance Sources](#disturbance-sources)
-- [Setting up an Agent](#setting-up-an-agent)
+  - [Setting up an Agent](#setting-up-an-agent)
     - [Evaluation functions](#evaluation-functions)
-- [Setting up a Simulation](#setting-up-a-simulation)
-   - [Restoring a Simulation](#restoring-a-simulation)
-- [Setting up Figures](#setting-up-figures)
+  - [Setting up a Simulation](#setting-up-a-simulation)
+    - [Simulation Results](#simulation-results)
+    - [History and Virtual History](#history-and-virtual-history)
+    - [Restoring a Simulation](#restoring-a-simulation)
+  - [Setting up Figures](#setting-up-figures)
 
 ## Prerequisites
 PARODIS is compatible with MATLAB 2020a down to MATLAB 2018a. 2018a is the lowest version PARODIS has been tested with.
@@ -131,6 +135,7 @@ controller.addCostFunction("co2_emissions", CO2EmissionsCostFunction);
 controller.predDisturbanceSource = @my_disturbance_source;
 controller.realDisturbanceSource = './data/real_disturbances.csv';
 ```
+Note that it is not necessary to wrap everything into an ansatz function, but it is very much recommended, especially if you have more than one ansatz you want to test out with your agent or if you are dealing with multiple agents.
 
 ### What is a Scenario
 An important expression in PARODIS language is the scenario. A scenario $`s`$ is the combination of one set of disturbance predictions $`[d_s(0|k),\ \dots,\ d_s(N_{pred}-1|k)]`$ that is generated at each time step $`k`$, the resulting state trajectory $`[x_s(0|k),\ \dots,\ x_s(N_{pred}|k)]`$, and a set of parameter values. In PARODIS, it is assumed that the same optimal input $`u`$ is applied in each scenario.
@@ -282,17 +287,15 @@ T_s = [ .. .. .. ]
 agent = Agent(name, model, controller, T_s, x0, uPrev_0 = zeros(n_u, 1));
 ```
 Optionally, you can provide an initial value for the input `u` as well, which will is considered at `k = 0` for any constraints on the difference `du(0|k) = u(0|k) - u(k-1)`. By default, this initial value is set to the zero vector.
-- Creating an agent using `createAgent`, providing a name, an ansatz-handle (which creates a model, a controller and an associated T_s), and a value for the initial state of the system
-```matlab
-agent = createAgent(name, @create_ansatz_handle, x0, implicitPrediction);
-```
 
 **The first time step in the horizon time steps defines the agent's simulation time step.**
 
 After creating an agent, you should configure it to your needs, by setting the configuration and adding evaluation functions accordingly, as well as setting the callbacks for state measurement and negotiation.
 
 ```matlab
-agent = createAgent('testAgent', @create_ansatz_handle, x0);
+[model, controller, T_s, numScenarios] = create_my_ansatz();
+agent = Agent('my_agent', model, controller, T_s, x0);
+
 % changing configuration parameters
 agent.config.solver = 'quadprog';
 agent.config.debugMode = true;
@@ -360,8 +363,11 @@ clear all;
 % should always be called before defining and running another simulation
 yalmip('clear');
 
-hlAgent = createAgent('HL', @create_hl_ansatz, [0 0 0]');
-llAgent = createAgent('LL', @create_ll_ansatz, [0 0 0 0 0]');
+[hlModel, hlController, T_s_h] = create_hl_ansatz();
+hlAgent = Agent('HL', hlModel, hlController, T_s_h, [0 0 0]');
+
+[llModel, llController, T_s_l] = create_ll_ansatz();
+llAgent = createAgent('LL', llModel, llController, T_s_l, [0 0 0 0 0]');
 
 sim = Simulation('testsimulation', 24*60);
 % set simulation configuration
@@ -391,7 +397,7 @@ The flow of a simulation is pretty straight forward:
 
 ### Simulation Results
 Per default, the simulation results will be stored in a sub directory `Results/NAME_OF_THE_SIMULATION_YYYYMMDD` of the directory from which the simulation was started, so for the example above `Results/testsimulation_20210131`.
-Each agent has its own subdirectory, in which will be stored (as CSV):
+Each agent has its own subdirectory, in which the history will be stored (as CSV):
 * The state, input and disturbance trajectories (`x.csv`, `u.csv`, `d.csv`)
 * The results of each eval function, `eval_NAME.csv`
 * The results of each cost function, `costs_NAME.csv`
@@ -400,9 +406,19 @@ Each agent has its own subdirectory, in which will be stored (as CSV):
 * The agent's and controller's configuration in human readable format `config.txt`
 * The Pareto optimization results, so fronts, parameters etc., in the subdirectory `pareto`, see [Pareto Optimization with PARODIS](Pareto-Optimization-with-PARODIS)
 
+The virtual history will be stored in the subdirectory `virtual`. See the next paragraph for an explanation of the virtual history 
+
 Those plots which are configured to be stored will stored in `Results/NAME_OF_THE_SIMULATION_YYYYMMDD/plots`.
 
 For more information about the simulation instance, about how results are stored etc, see [Simulation](Simulation).
+
+### History and virtual history
+PARODIS keeps two different histories: The true history and the virtual history.
+The true history is the history of actually realised states, inputs and disturbances and thus costs and evaluation results. I.e. that what happens, when the real disturbance $`d`$ is applied to the system and/or when the history was manipulated in `measureState`. This history is stored in `agent.history`.
+
+Contrary to that, the virtual history, stored in `agent.virtualHistory` tracks the history that would have occured if only `dPred` was applied in each step, and no state measurement occured.
+
+This is very useful to track differences between predicted and realised behaviour.
 
 ### Restoring a Simulation
 Another feature of PARODIS is, that if a simulation should end prematurely (MATLAB crash, solver crash, manual cancellation), you can restore the simulation and continue the simulation from a specified simulation time. This can be done by simply replacing the line

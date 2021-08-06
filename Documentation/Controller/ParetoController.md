@@ -8,7 +8,7 @@ Having the ParetoController extend the `ExplicitController` allows for it to be 
 
 The `ParetoController` is interfaced almost identically to the other controller types. The controller will derive a _pareto-optimal_ input trajectory $`u(n|k)`$ by finding the Pareto frontier of the given optimization problem, i.e. of the given cost functions, and then selecting one solution from this frontier based on a configured metric function. Internally, it uses different problem representations, depending on which front determination scheme to applied.
 
-# Properties
+## Properties
 | Property | Description |
 | ------ | ------ |
 | config | Struct with configuration parameters. |
@@ -17,12 +17,13 @@ The `ParetoController` is interfaced almost identically to the other controller 
 | paretoCurrentStep | Variable with the current step number in front determination scheme. Is used for the Pareto progress bar. |
 | paretoMaxStep | Variable with the estimated max number of evaluations. Leave empty if max number cannot be estimated. |
 
-# Configuration
+## Configuration
 | Field | Default value | Description |
 | ------ | ------ | ------ |
 | `drMin` | `0.2` | Minimal distance ratio, controls resolution of pareto front by predicting future changes |
 | `dr2allMin` | `0.2`| Minimal distance to already found points, controls resolution of pareto front by discarding points with a lower distance to at least one other point |
 | `printSolverStatus` | `true`| Decide whether to log feasibility messages in the log file (`true`) or print them as a MATLAB warning (`false`) |
+| `warmstart` | `false` | If true, warmstart will be applied. This means that the initial guesses for the current iterations input are set to the predicted input of the previous iteration. This is useful for non-linear optimization problems to get more consistent inputs. For further information, refer to [YALMIP's warmstarting entry](https://yalmip.github.io/warmstart "YALMIP warmstart") |
 | `minRatioWeights` | `1e-5` | Minimal ratio of weights as results in AWDS to prevent numerical errors |
 | `focusPoint` | `0` | Focus point for the FPBI defining the search direction, with `0` marking the utopia point |
 | `MWAweights` | `5e-4` | Lower weight for MWA and MWAN to approximate the extreme points |
