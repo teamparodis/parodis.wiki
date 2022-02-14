@@ -1,6 +1,6 @@
 # Description
 ```matlab
-sim = Simulation(name, T_sim, [addTimestamp = false]);
+sim = Simulation(name, T_sim, [addTimestamp = false], [resultsDirectory = [pwd filesep 'Results']]);
 ```
 The simulation object represents the actual set simulation. It handles the simulation execution and shared information between the agents.
 
@@ -26,7 +26,7 @@ Partitioning the simulation loop into an outer global loop and a inner local loo
 | `timestepSeeds` | `[]` | seed generated for each timestep for better reproduceability |
 | `negotiationOrder` | `function_handle` | fixed negotation order |
 | `negotiationCallback` | `function_handle` | callback for user defined negotiation |
-| `resultDirectory` | `string` | directory in which to store simulation results, will be set automatically to `name +  timestamp` (if enabled) `+ "/Results/"` |
+| `resultDirectory` | `string` | directory in which to store simulation results, default is `name +  timestamp` (if enabled) `+ "/Results/"`, if `resultDirectory` not set in constructor |
 | `shared` | `struct` | data shared between agents |
 | `progress` | `struct` | simulation progress data |
 | `plots` | `cell` | list of figures to be plotted |
